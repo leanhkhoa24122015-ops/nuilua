@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhà thám hiểm núi lửa 🌋</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:'Baloo 2',cursive;color:white;
+ background:linear-gradient(145deg,#100c32,#35104d 55%,#851d3d);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:
+ radial-gradient(circle at 10% 20%,#ff8c422c,transparent 30%),
+ radial-gradient(circle at 90% 80%,#a74bff30,transparent 35%);
+}
+.stars{
+ position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(white 1px,transparent 1px);
+ background-size:55px 55px;
+}
+header{text-align:center;padding:12px 12px 0;position:relative}
+.logo{font-size:16px;color:#ffdc70;font-weight:800;letter-spacing:3px}
+h1{
+ font-size:clamp(32px,6vw,55px);line-height:1;margin:7px 0;
+ color:#fff3cb;text-shadow:0 4px #a52d38,0 8px 20px #ff6b35;
+}
+.subtitle{font-size:clamp(14px,2vw,18px);color:#e5d5ff}
+.scene{
+ height:clamp(125px,22vh,190px);position:relative;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.volcano{
+ font-size:clamp(105px,17vw,160px);
+ filter:drop-shadow(0 0 22px #ff762e);
+ animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-9px)}}
+.lava{
+ position:absolute;top:10px;font-size:30px;
+ animation:lava 1.4s infinite alternate;
+}
+@keyframes lava{to{transform:translateY(-13px) scale(1.2)}}
+.container{
+ width:min(850px,94%);margin:0 auto;
+ position:relative;
+}
+.panel{
+ background:#ffffff16;border:1px solid #ffffff35;
+ border-radius:24px;padding:clamp(15px,3vw,25px);
+ box-shadow:0 12px 40px #09051c70;
+ backdrop-filter:blur(12px);
+}
+.center{text-align:center}
+.hidden{display:none!important}
+.info{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin:10px 0;
+}
+.pill{
+ background:#ffffff1c;border:1px solid #ffffff30;
+ border-radius:30px;padding:6px 15px;font-size:15px;
+}
+button{
+ font-family:inherit;border:0;cursor:pointer;
+ font-size:18px;font-weight:800;border-radius:15px;
+ padding:11px 19px;transition:.2s;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.15)}
+button:disabled{cursor:default}
+.primary{
+ background:linear-gradient(135deg,#ffdc56,#ff713d);
+ color:#41152a;box-shadow:0 5px 0 #b83b30;
+}
+.progress-bg{
+ height:12px;background:#ffffff25;border-radius:20px;
+ overflow:hidden;margin:12px 0;
+}
+.progress{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#ffe45b,#ff643b);
+ border-radius:20px;transition:width .4s;
+}
+.question{
+ font-size:clamp(20px,3vw,26px);
+ font-weight:800;margin:14px 0;text-align:center;
+}
+.answers{
+ display:grid;grid-template-columns:1fr 1fr;gap:11px;
+}
+.answer{
+ background:#ffffff19;border:2px solid #ffffff40;
+ color:white;text-align:left;min-height:57px;
+}
+.answer:hover{background:#ffffff30}
+.answer.correct{
+ background:#168d64;border-color:#83ffbf;
+ animation:pop .35s;
+}
+.answer.wrong{
+ background:#a92f50;border-color:#ff9bad;
+}
+@keyframes pop{50%{transform:scale(1.04)}}
+.feedback{
+ min-height:40px;text-align:center;
+ font-size:18px;font-weight:700;margin:13px 0 5px;
+}
+.next{background:#ffdc68;color:#421c37}
+.small{color:#e1d3f4;font-size:14px}
+footer{
+ text-align:center;color:#c9b8df;
+ padding:12px;font-size:14px;
+}
+#fireworks{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:10;
+}
+@media(max-width:560px){
+ .answers{grid-template-columns:1fr}
+ .scene{height:125px}
+ .panel{padding:15px}
+ .answer{min-height:48px}
+ header{padding-top:10px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<header>
+ <div class="logo">🚀 PHIÊU LƯU KHOA HỌC</div>
+ <h1>NHÀ THÁM HIỂM NÚI LỬA</h1>
+ <div class="subtitle">Khám phá bí mật sâu trong lòng Trái Đất!</div>
+</header>
+
+<div class="scene">
+ <div class="lava">🔥 ✨ 🔥</div>
+ <div class="volcano">🌋</div>
+</div>
+
+<main class="container">
+<section id="intro" class="panel center">
+ <div style="font-size:40px">🧭</div>
+ <h2>Chào mừng nhà thám hiểm!</h2>
+ <p>Hãy vượt qua 10 thử thách để khám phá thế giới núi lửa và trở thành chuyên gia khoa học!</p>
+ <div class="info">
+  <span class="pill">❓ 10 câu hỏi</span>
+  <span class="pill">⭐ 100 điểm</span>
+  <span class="pill">🎓 Lớp 6</span>
+ </div>
+ <button class="primary" onclick="startGame()">BẮT ĐẦU KHÁM PHÁ 🚀</button>
+</section>
+
+<section id="game" class="panel hidden">
+ <div class="info">
+  <span class="pill" id="count">📍 Câu 1/10</span>
+  <span class="pill" id="score">⭐ 0 điểm</span>
+ </div>
+ <div class="progress-bg"><div class="progress" id="bar"></div></div>
+ <div class="small center" id="topic">THỬ THÁCH 1</div>
+ <div class="question" id="question"></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+ <div class="center">
+  <button class="next hidden" id="next" onclick="nextQuestion()">CÂU TIẾP THEO ➜</button>
+ </div>
+</section>
+
+<section id="result" class="panel center hidden">
+ <div id="medal" style="font-size:65px">🏆</div>
+ <h2 id="resultTitle"></h2>
+ <p>Bạn đã hoàn thành cả 10 thử thách!</p>
+ <div id="finalScore" style="font-size:42px;color:#ffdc69;font-weight:800"></div>
+ <p id="comment"></p>
+ <button class="primary" onclick="startGame()">🔄 CHƠI LẠI</button>
+</section>
+</main>
+
+<footer>🌍 HỌC TẬP VUI VẺ – KHÁM PHÁ THẾ GIỚI – CHINH PHỤC TRI THỨC 🌋</footer>
+
+<script>
+const questions=[
+ {q:"Đá nóng chảy nằm bên dưới bề mặt Trái Đất được gọi là gì?",
+ a:["Dung nham","Magma","Tro núi lửa","Đá trầm tích"],c:1,e:"Magma là vật chất đá nóng chảy nằm bên dưới bề mặt Trái Đất."},
+ {q:"Khi magma phun ra khỏi miệng núi lửa, nó được gọi là gì?",
+ a:["Dung nham","Đất đá","Hơi nước","Mây bụi"],c:0,e:"Khi magma trào lên bề mặt, nó được gọi là dung nham."},
+ {q:"Núi lửa thường hình thành ở đâu?",
+ a:["Chỉ giữa sa mạc","Gần ranh giới các mảng kiến tạo","Chỉ ở đồng bằng","Trên mọi dòng sông"],c:1,e:"Nhiều núi lửa hình thành gần ranh giới các mảng kiến tạo."},
+ {q:"Bộ phận nào là nơi vật chất núi lửa thoát ra?",
+ a:["Miệng núi lửa","Chân núi","Thung lũng","Đồng bằng"],c:0,e:"Miệng núi lửa là nơi dung nham, khí và tro có thể thoát ra."},
+ {q:"Núi lửa đang phun trào hoặc có khả năng phun trào được gọi là gì?",
+ a:["Núi lửa đã tắt","Núi lửa đang hoạt động","Núi lửa hóa thạch","Núi lửa nhân tạo"],c:1,e:"Núi lửa đang hoạt động có thể phun trào hoặc có dấu hiệu hoạt động."},
+ {q:"Vật chất nào có thể được phun ra trong một vụ phun trào?",
+ a:["Tro núi lửa","Kẹo đường","Nhựa cây","Băng tuyết nhân tạo"],c:0,e:"Tro núi lửa gồm các hạt vật chất nhỏ được phát tán khi phun trào."},
+ {q:"Núi lửa có thể xuất hiện ở môi trường nào?",
+ a:["Chỉ trên đất liền","Chỉ trong rừng","Trên đất liền và dưới đại dương","Chỉ ở hai cực"],c:2,e:"Núi lửa có thể hình thành cả trên đất liền và dưới đáy đại dương."},
+ {q:"Một lợi ích của đất hình thành từ vật liệu núi lửa là gì?",
+ a:["Có thể rất màu mỡ","Không thể trồng cây","Luôn khô cằn","Không chứa khoáng chất"],c:0,e:"Vật liệu núi lửa phong hóa có thể tạo ra đất giàu khoáng chất."},
+ {q:"Điều gì có thể gây nguy hiểm khi núi lửa phun trào?",
+ a:["Dòng dung nham và tro bụi","Ánh nắng buổi sáng","Gió nhẹ","Cầu vồng"],c:0,e:"Dung nham, tro bụi và khí nóng có thể gây nguy hiểm cho con người."},
+ {q:"Khi có cảnh báo sơ tán do núi lửa, chúng ta nên làm gì?",
+ a:["Đến gần miệng núi lửa","Tự ý khám phá","Làm theo hướng dẫn của cơ quan chức năng","Đứng xem cho rõ"],c:2,e:"Hãy bình tĩnh và tuân theo hướng dẫn sơ tán của cơ quan chức năng."}
+];
+
+let index=0,score=0,locked=false;
+
+function startGame(){
+ index=0;score=0;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ locked=false;
+ let q=questions[index];
+ document.getElementById("count").textContent=`📍 Câu ${index+1}/${questions.length}`;
+ document.getElementById("score").textContent=`⭐ ${score} điểm`;
+ document.getElementById("bar").style.width=(index/questions.length*100)+"%";
+ document.getElementById("topic").textContent="🌋 THỬ THÁCH "+(index+1);
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").classList.add("hidden");
+
+ let box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent=["A","B","C","D"][i]+". "+answer;
+  b.onclick=()=>chooseAnswer(i,b);
+  box.appendChild(b);
+ });
+}
+
+function chooseAnswer(choice,button){
+ if(locked)return;
+ locked=true;
+ let q=questions[index];
+ let buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+ });
+
+ if(choice===q.c){
+  score+=10;
+  document.getElementById("feedback").textContent="🎉 CHÍNH XÁC! +10 ĐIỂM";
+  document.getElementById("feedback").style.color="#83ffbf";
+  fireworks();
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("feedback").textContent="💡 "+q.e;
+  document.getElementById("feedback").style.color="#ffd27a";
+ }
+
+ document.getElementById("score").textContent=`⭐ ${score} điểm`;
+ document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%";
+ document.getElementById("next").textContent=
+  index===questions.length-1?"XEM KẾT QUẢ 🏆":"CÂU TIẾP THEO ➜";
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ index++;
+ if(index<questions.length)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ let medal,title,comment;
+ if(score===100){
+  medal="👑";title="HUYỀN THOẠI NÚI LỬA!";
+  comment="Xuất sắc! Bạn đã chinh phục mọi thử thách!";
+ }else if(score>=70){
+  medal="🏆";title="NHÀ THÁM HIỂM TÀI BA!";
+  comment="Rất tuyệt! Bạn có kiến thức vững vàng về núi lửa.";
+ }else if(score>=40){
+  medal="🥈";title="NHÀ THÁM HIỂM TIỀM NĂNG!";
+  comment="Khá tốt! Hãy tiếp tục khám phá và học hỏi nhé.";
+ }else{
+  medal="🌱";title="BẮT ĐẦU HÀNH TRÌNH!";
+  comment="Đừng nản lòng! Hãy thử lại để khám phá thêm nhé.";
+ }
+
+ document.getElementById("medal").textContent=medal;
+ document.getElementById("resultTitle").textContent=title;
+ document.getElementById("finalScore").textContent=score+"/100 ĐIỂM";
+ document.getElementById("comment").textContent=comment;
+ fireworks();
+}
+
+/* HIỆU ỨNG PHÁO HOA */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth*devicePixelRatio;
+ canvas.height=window.innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+function burst(x,y){
+ const colors=["#ffe45e","#ff6b6b","#68f7ff","#d58cff","#ffffff","#73ffad"];
+ for(let i=0;i<65;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=2+Math.random()*6;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:65+Math.random()*25,
+   color:colors[Math.floor(Math.random()*colors.length)],
+   size:2+Math.random()*4
+  });
+ }
+}
+
+let animationRunning=false;
+function fireworks(){
+ burst(innerWidth*.25,innerHeight*.35);
+ burst(innerWidth*.75,innerHeight*.35);
+ burst(innerWidth*.5,innerHeight*.55);
+ if(!animationRunning)animateFireworks();
+}
+
+function animateFireworks(){
+ animationRunning=true;
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=0.055;
+  p.vx*=0.99;
+  p.life--;
+
+  ctx.globalAlpha=Math.max(0,p.life/85);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+
+ if(particles.length>0){
+  requestAnimationFrame(animateFireworks);
+ }else{
+  animationRunning=false;
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+ }
+}
+</script>
+</body>
+</html>
